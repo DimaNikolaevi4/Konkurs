@@ -1,0 +1,12 @@
+import { connect } from './cdp-lib.mjs';
+const c = await connect();
+const r = await c.evaluate(`(()=>{const btns=[...document.querySelectorAll('button')]; const b=btns.find(x=>x.innerText.trim()==='Далее'); if(!b) return 'NO_BTN'; b.click(); return 'clicked';})()`);
+console.log(r);
+await c.sleep(2500);
+console.log('TEXT>>>');
+console.log((await c.evaluate('document.body.innerText')).slice(0,1500));
+console.log('<<<TEXT');
+console.log(await c.evaluate(`JSON.stringify([...document.querySelectorAll('input,textarea')].map((i,n)=>({n,id:i.id,val:i.value,vis:!!i.offsetParent})),null,1)`));
+console.log('BUTTONS', await c.evaluate(`JSON.stringify([...document.querySelectorAll('button')].map(b=>b.innerText.trim()).filter(Boolean))`));
+await c.screenshot('C:/Users/Бардаковы/AppData/Local/Temp/opencode/p2_form.png');
+c.close();

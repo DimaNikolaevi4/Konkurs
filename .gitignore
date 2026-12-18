@@ -5,3 +5,6 @@
 Innosocium-2027/*.pdf
 Innosocium-2027/*.pptx
 Innosocium-2027/*.docx
+
+# Временные файлы и персональные данные (в git не попадают)
+local/
