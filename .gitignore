@@ -6,5 +6,10 @@ Innosocium-2027/*.pdf
 Innosocium-2027/*.pptx
 Innosocium-2027/*.docx
 
+# Оригиналы писем храним в репозитории
+!Innosocium-2027/Гарантийное_письмо_*.docx
+!Innosocium-2027/Письмо_поддержки_*.docx
+!Innosocium-2027/Гарантийное письмо.pdf
+
 # Временные файлы и персональные данные (в git не попадают)
 local/
